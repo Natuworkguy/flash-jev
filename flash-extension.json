@@ -1,0 +1,41 @@
+{
+  "name": "jev",
+  "description": "Jev, TypeSafe's decision model, as a System One model: @jev/jev",
+  "version": "0.1.1",
+  "icon": "icon.svg",
+  "system_one": [
+    {
+      "name": "jev",
+      "description": "TypeSafe's hosted Jev: typed answers with calibrated probabilities",
+      "run": ["python", "./jev.py"],
+      "timeout": 30
+    }
+  ],
+  "commands": [
+    {
+      "name": "jev",
+      "description": "check the TypeSafe key and list the Jev models it can use",
+      "run": ["python", "./jev.py", "check"]
+    }
+  ],
+  "settings": [
+    {
+      "id": "api_key",
+      "label": "API key",
+      "secret": true,
+      "help": "Your TypeSafe API key. Overrides TYPESAFE_API_KEY."
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "default": "jev-latest",
+      "help": "Which Jev answers. jev-latest follows each new release; name a dated one to pin it."
+    },
+    {
+      "id": "base_url",
+      "label": "API address",
+      "default": "https://api.typesafe.ai",
+      "help": "Where the API is. Change it only for a gateway in front of TypeSafe."
+    }
+  ]
+}
